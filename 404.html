@@ -5,7 +5,11 @@
 <title>Switchboard has moved to useswitchboard.chat</title>
 <script>
   var p = location.pathname.replace(/^\/switchboard(\/|$)/, "/");
-  location.replace("https://useswitchboard.chat" + p + location.search + location.hash);
+  // Keep where the visitor came from: the move hides the real referrer behind this page.
+  var q = new URLSearchParams(location.search), r = "";
+  try { r = new URL(document.referrer).hostname; } catch (e) {}
+  if (!q.has("utm_source")) { q.set("utm_source", r && r !== location.hostname ? r : "github-pages"); q.set("utm_medium", "old-link"); }
+  location.replace("https://useswitchboard.chat" + p + "?" + q + location.hash);
 </script>
 </head>
 <body><p>Switchboard has moved to <a href="https://useswitchboard.chat/">useswitchboard.chat</a>.</p></body>
