@@ -5,7 +5,13 @@
 <title>Switchboard has moved to useswitchboard.chat</title>
 <link rel="canonical" href="https://useswitchboard.chat/blog/">
 <meta http-equiv="refresh" content="0; url=https://useswitchboard.chat/blog/">
-<script>location.replace("https://useswitchboard.chat/blog/" + location.search + location.hash)</script>
+<script>
+  // Keep where the visitor came from: the move hides the real referrer behind this page.
+  var q = new URLSearchParams(location.search), r = "";
+  try { r = new URL(document.referrer).hostname; } catch (e) {}
+  if (!q.has("utm_source")) { q.set("utm_source", r && r !== location.hostname ? r : "github-pages"); q.set("utm_medium", "old-link"); }
+  location.replace("https://useswitchboard.chat/blog/?" + q + location.hash);
+</script>
 </head>
 <body><p>This page has moved to <a href="https://useswitchboard.chat/blog/">https://useswitchboard.chat/blog/</a>.</p></body>
 </html>
